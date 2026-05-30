@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>V. Sai Sanjana | Finance & Analytics Portfolio</title>
+    <!-- Google Fonts + Smooth Apple-style system fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--background);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.45;
+            padding: 2rem 1.5rem;
+        }
+
+        /* premium pastel palette + refined neutrals */
+        :root {
+            --pastel-blue: #D6EAF8;
+            --pastel-green: #D5F5E3;
+            --pastel-pink: #FADBD8;
+            --pastel-purple: #E8DAEF;
+            --pastel-yellow: #FCF3CF;
+            --pastel-orange: #FDEBD0;
+            --pastel-mint: #D1F2EB;
+            --pastel-lavender: #EAE4FF;
+            --background: #F5F5F7;
+            --surface: #FFFFFF;
+            --text-primary: #1D1D1F;
+            --text-secondary: #6E6E73;
+            --border: #D2D2D7;
+            --accent-blue: #0066CC;
+            --accent-gold: #BF7F30;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.03);
+            --shadow-md: 0 12px 28px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.01);
+            --shadow-hover: 0 24px 42px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.02);
+            --transition-default: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* main container - premium card layout */
+        .resume-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--surface);
+            border-radius: 2rem;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: var(--transition-default);
+        }
+
+        /* Header area with profile & gradient accent */
+        .profile-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2.5rem 2.8rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9F9FB 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .avatar-section {
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            border: 3px solid white;
+            transition: var(--transition-default);
+        }
+
+        .avatar:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+        }
+
+        .title-info {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1D1D1F 0%, #3A3A3E 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.35rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 0.9rem;
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1rem;
+            row-gap: 0.8rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: rgba(0,0,0,0.02);
+            padding: 0.35rem 1rem 0.35rem 0.8rem;
+            border-radius: 40px;
+            transition: var(--transition-default);
+            text-decoration: none;
+            color: var(--text-secondary);
+        }
+
+        .contact-item i {
+            font-size: 1rem;
+            color: var(--accent-blue);
+            width: 1.4rem;
+        }
+
+        .contact-item:hover {
+            background: var(--pastel-blue);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        /* two column grid */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 2rem;
+            padding: 2.5rem 2.8rem;
+            background: var(--surface);
+        }
+
+        /* sections styling */
+        .section {
+            margin-bottom: 2.4rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.2px;
+            border-bottom: 2px solid var(--pastel-blue);
+            padding-bottom: 0.5rem;
+            width: fit-content;
+        }
+
+        .section-title i {
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+        }
+
+        /* cards for experience/education/projects */
+        .card-item {
+            background: var(--surface);
+            border-radius: 1.25rem;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1rem;
+            transition: var(--transition-default);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--pastel-blue);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+            margin-bottom: 0.6rem;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .item-sub {
+            font-weight: 600;
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+        }
+
+        .item-date {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .item-location {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.2rem;
+        }
+
+        .desc-list {
+            margin-top: 0.7rem;
+            padding-left: 1.2rem;
+            list-style: none;
+        }
+
+        .desc-list li {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.45rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+
+        .desc-list li i {
+            font-size: 0.7rem;
+            color: var(--accent-blue);
+            margin-top: 0.25rem;
+        }
+
+        .skills-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .skill-pill {
+            background: var(--pastel-lavender);
+            padding: 0.35rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2C3E66;
+            transition: var(--transition-default);
+        }
+
+        .skill-pill:hover {
+            background: var(--pastel-blue);
+            transform: scale(1.02);
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: #F9F9FB;
+            border-radius: 1rem;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.7rem;
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        .org-item {
+            background: #FEF9E6;
+            border-radius: 1rem;
+            padding: 0.9rem 1.2rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* responsive */
+        @media (max-width: 860px) {
+            body {
+                padding: 1rem;
+            }
+            .two-col-grid {
+                grid-template-columns: 1fr;
+                padding: 1.8rem;
+                gap: 0.5rem;
+            }
+            .profile-header {
+                padding: 1.8rem;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .tagline {
+                border-left: none;
+                text-align: center;
+                padding-left: 0;
+            }
+            .contact-bar {
+                justify-content: center;
+            }
+            .section-title {
+                width: auto;
+            }
+        }
+
+        /* additional premium polish */
+        .glow-text {
+            background: linear-gradient(120deg, #1E3C72, #2A5298);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            background: #FCFCFD;
+        }
+
+        .badge-icon {
+            background: var(--pastel-green);
+            border-radius: 20px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<div class="resume-container">
+    <!-- Header with profile image from cloudinary -->
+    <div class="profile-header">
+        <div class="avatar-section">
+            <img class="avatar" src="https://res.cloudinary.com/dpy1ec6wb/image/upload/v1780120541/WhatsApp_Image_2026-05-30_at_11.20.40_AM_1_jl2w0z.jpg"
+                 alt="Sai Sanjana Profile" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?background=D6EAF8&color=1D1D1F&name=S.Sanjana&size=140&rounded=true';">
+        </div>
+        <div class="title-info">
+            <div class="name">V. Sai Sanjana</div>
+            <div class="tagline">Finance · Analytics · Strategic Insight</div>
+            <div class="contact-bar">
+                <a href="mailto:vemalasaisanjana@gmail.com" class="contact-item"><i class="fas fa-envelope"></i> vemalasaisanjana@gmail.com</a>
+                <span class="contact-item"><i class="fas fa-phone-alt"></i> 6304442369</span>
+                <span class="contact-item"><i class="fas fa-map-marker-alt"></i> Chittoor, India</span>
+                <a href="https://www.linkedin.com/in/sai-sanjana-vemala-166a18254" target="_blank" class="contact-item"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+            <div class="skills-badge" style="margin-top: 1rem;">
+                <span class="skill-pill"><i class="fas fa-chart-line"></i> Financial Analysis</span>
+                <span class="skill-pill"><i class="fas fa-calculator"></i> Excel Modeling</span>
+                <span class="skill-pill"><i class="fas fa-database"></i> Data Analytics</span>
+                <span class="skill-pill"><i class="fas fa-chart-pie"></i> Reporting</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="two-col-grid">
+        <!-- LEFT COLUMN: Education, Experience, Certificates -->
+        <div>
+            <!-- Education Section -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Education
+                </div>
+                <div class="card-item">
+                    <div class="item-header">
+                        <span class="item-title">Master of Business Administration (MBA)</span>
+                        <span class="item-date">Present | Vellore</span>
+                    </div>
+                    <div class="item-sub">Vellore Institute of Technology</div>
+                    <div style="margin-top: 6px;"><span class="badge-icon">CGPA: 8.63</span></div>
+                </div>
+                <div class="card-item">
+                    <div class="item-header">
+                        <span class="item-title">Bachelor of Business Administration (BBA)</span>
+                        <span class="item-date">09/2022 – 07/2025 | Vellore</span>
+                    </div>
+                    <div class="item-sub">Vellore Institute of Technology</div>
+                    <div style="margin-top: 6px;"><span class="badge-icon">CGPA: 9.28</span></div>
+                </div>
+            </div>
+
+            <!-- Professional Experience -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-briefcase"></i> Experience
+                </div>
+                <div class="card-item">
+                    <div class="item-header">
+                        <span class="item-title">Marketing Intern</span>
+                        <span class="item-date">01/2025 – 04/2025</span>
+                    </div>
+                    <div class="item-sub">Navya Foods Pvt Ltd | Chittoor</div>
+                    <ul class="desc-list">
+                        <li><i class="fas fa-chevron-right"></i> Conducted market & demand research to assist business planning and revenue decisions.</li>
+                        <li><i class="fas fa-chevron-right"></i> Coordinated with sales & production to align forecasts with execution.</li>
+                        <li><i class="fas fa-chevron-right"></i> Used Excel to track promotional performance and derive actionable insights.</li>
+                    </ul>
+                </div>
+                <div class="card-item">
+                    <div class="item-header">
+                        <span class="item-title">Finance Intern</span>
+                        <span class="item-date">05/2024 – 07/2024</span>
+                    </div>
+                    <div class="item-sub">Sai Balaji Agro Foods Ltd | Kanchipuram</div>
+                    <ul class="desc-list">
+                        <li><i class="fas fa-chevron-right"></i> Gained practical exposure to preparation and interpretation of financial statements.</li>
+                        <li><i class="fas fa-chevron-right"></i> Assisted in reviewing income, expenses, and cost structures to understand profitability drivers.</li>
+                        <li><i class="fas fa-chevron-right"></i> Supported senior team members in compiling financial and operational data for reporting.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Certifications + Additional -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-certificate"></i> Certifications
+                </div>
+                <div class="cert-item"><i class="fas fa-file-excel" style="color:#1E7145;"></i> Create a Financial Statement using Microsoft Excel</div>
+                <div class="cert-item"><i class="fas fa-chart-simple"></i> Power BI Essentials – VIT Business School</div>
+                <div class="cert-item"><i class="fas fa-chart-line"></i> Introduction to Career Skills in Data Analytics</div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Projects, Organizations, Core Skills & Interests -->
+        <div>
+            <!-- Projects -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-project-diagram"></i> Key Projects
+                </div>
+                <div class="card-item">
+                    <div class="item-title">Impact of Global Challenges on Fruit Pulp Industry</div>
+                    <ul class="desc-list">
+                        <li><i class="fas fa-leaf"></i> Evaluated impact of climate change & supply chain volatility on financials.</li>
+                        <li><i class="fas fa-chart-line"></i> Analyzed industry data to understand operational & financial implications.</li>
+                        <li><i class="fas fa-rocket"></i> Proposed strategic actions to improve adaptability and growth.</li>
+                    </ul>
+                </div>
+                <div class="card-item">
+                    <div class="item-title">Sustainable Supply Chain Management</div>
+                    <ul class="desc-list">
+                        <li><i class="fas fa-recycle"></i> Studied cost efficiency, sourcing strategies, and sustainability impact.</li>
+                        <li><i class="fas fa-chart-simple"></i> Linked environmental practices with long-term financial performance.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Organizations & Leadership -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-users"></i> Leadership & Org
+                </div>
+                <div class="org-item card-item" style="background: var(--pastel-mint);">
+                    <div class="item-header">
+                        <span class="item-title">Program Representative</span>
+                        <span class="item-date">09/2022 – 11/2023</span>
+                    </div>
+                    <div class="item-sub">Vellore Institute of Technology</div>
+                    <ul class="desc-list">
+                        <li><i class="fas fa-comments"></i> Served as liaison between students and faculty, representing student concerns.</li>
+                        <li><i class="fas fa-handshake"></i> Facilitated communication and supported academic coordination.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Skills + technical toolkit -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-code"></i> Core Competencies
+                </div>
+                <div class="card-item">
+                    <div class="skills-badge" style="gap:0.8rem;">
+                        <span class="skill-pill">Financial Statement Analysis</span>
+                        <span class="skill-pill">Advanced Excel</span>
+                        <span class="skill-pill">Data Analysis & Reporting</span>
+                        <span class="skill-pill">Business Research</span>
+                        <span class="skill-pill">Problem Solving</span>
+                        <span class="skill-pill">Stakeholder Coordination</span>
+                        <span class="skill-pill">Power BI</span>
+                        <span class="skill-pill">Forecasting & Trends</span>
+                    </div>
+                    <hr>
+                    <div style="font-size: 0.85rem; display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.5rem;">
+                        <span><i class="fas fa-chart-pie"></i> Profitability Drivers</span>
+                        <span><i class="fas fa-table"></i> Pivot Tables & Dashboards</span>
+                        <span><i class="fas fa-arrows-spin"></i> Supply Chain Economics</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- extra: languages/interests / portfolio note -->
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-heart"></i> Interests & Approach
+                </div>
+                <div class="card-item" style="display: flex; flex-wrap: wrap; gap:0.8rem;">
+                    <span><i class="fas fa-chart-line"></i> Equity Research</span>
+                    <span><i class="fas fa-file-invoice-dollar"></i> Financial Modeling</span>
+                    <span><i class="fas fa-brain"></i> Data Storytelling</span>
+                    <span><i class="fas fa-globe"></i> Sustainability Finance</span>
+                    <span><i class="fas fa-lightbulb"></i> Strategic Analytics</span>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.85rem; background: var(--pastel-yellow); border-radius: 1rem; padding: 0.8rem 1rem;">
+                    <i class="fas fa-quote-left" style="color: var(--accent-gold);"></i> Eager to contribute to a finance internship, building practical expertise in analytics, accounting & decision-support.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer for extra polish and availability -->
+    <div class="footer-note">
+        <i class="fas fa-map-pin"></i> Based in Chittoor, India | Open to finance & analytics internships | Available for immediate contribution
+        <br><span style="font-size:0.7rem;">© 2026 V. Sai Sanjana — blending financial acumen with data-driven clarity</span>
+    </div>
+</div>
+
+<!-- Optional smooth entry animations -->
+<script>
+    (function() {
+        // subtle entrance effect without overcomplicating
+        const container = document.querySelector('.resume-container');
+        if(container) {
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(12px)';
+            container.style.transition = 'opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.5s ease';
+            window.addEventListener('DOMContentLoaded', () => {
+                setTimeout(() => {
+                    container.style.opacity = '1';
+                    container.style.transform = 'translateY(0)';
+                }, 40);
+            });
+        }
+        // add hover micro-interactions for all cards
+        const cards = document.querySelectorAll('.card-item, .cert-item, .org-item');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function(e) {
+                this.style.transition = 'var(--transition-default)';
+            });
+        });
+    })();
+</script>
+</body>
+</html>
